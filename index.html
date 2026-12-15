@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hossam Hassan</title>
@@ -962,9 +963,9 @@
 
   /* theme */
   (function () {
-    try { var th = localStorage.getItem("theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+    try { var th = localStorage.getItem("theme"); document.documentElement.setAttribute("data-theme", (th === "light" || th === "dark") ? th : "dark"); } catch (e) {}
     document.getElementById("themeBtn").addEventListener("click", function () {
-      var cur = document.documentElement.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var cur = document.documentElement.getAttribute("data-theme") || "dark";
       var next = cur === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
